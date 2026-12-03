@@ -1,0 +1,42 @@
+# ---- Secrets : ne jamais les envoyer sur GitHub ----
+.env
+*.env
+client_secret*.json
+*.key
+*.pem
+secrets.properties
+
+# ---- Java / Maven ----
+target/
+*.class
+*.jar
+*.war
+.mvn/wrapper/maven-wrapper.jar
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# ---- Node.js (extension Chrome, React Native) ----
+node_modules/
+npm-debug.log*
+.expo/
+dist/
+web-build/
+
+# ---- Python ----
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# ---- PHP ----
+vendor/
+
+# ---- Système ----
+.DS_Store
+Thumbs.db
