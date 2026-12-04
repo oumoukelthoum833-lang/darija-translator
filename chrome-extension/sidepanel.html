@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Darija Translator</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <h1>Traducteur Darija</h1>
+
+  <label for="source">Texte à traduire</label>
+  <textarea id="source" rows="5" placeholder="Écris ou sélectionne un texte sur la page..."></textarea>
+
+  <div class="row">
+    <button id="translate">Traduire</button>
+    <button id="grab" class="secondary">Coller la sélection</button>
+  </div>
+
+  <label for="result">Traduction (darija)</label>
+  <textarea id="result" rows="5" dir="rtl" readonly></textarea>
+
+  <div class="row">
+    <button id="speak" class="secondary">Écouter</button>
+    <button id="copy" class="secondary">Copier</button>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <details id="settings">
+    <summary>Paramètres du service</summary>
+    <label for="url">Adresse du service</label>
+    <input id="url" type="text">
+    <label for="user">Identifiant</label>
+    <input id="user" type="text" autocomplete="off">
+    <label for="password">Mot de passe</label>
+    <input id="password" type="password" autocomplete="off">
+    <button id="save" class="secondary">Enregistrer</button>
+  </details>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
