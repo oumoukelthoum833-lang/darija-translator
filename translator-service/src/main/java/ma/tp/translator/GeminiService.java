@@ -40,13 +40,34 @@ public class GeminiService {
         String from = (sourceLanguage == null || sourceLanguage.isBlank())
                 ? "the language of the text (detect it automatically)"
                 : sourceLanguage.trim();
-        String instruction = "You are a translation engine. Translate the user's text from " + from
-                + " to Moroccan Arabic (Darija), written in Arabic script. "
-                + "Return only the translation, without explanations, notes or quotation marks.";
+        String instruction = "You are a professional translator specialized in Moroccan Arabic (Darija). "
+                + "Translate the user's text from " + from + " into authentic spoken Moroccan Darija, "
+                + "written in Arabic script.\n"
+                + "Rules:\n"
+                + "- Write the way people really speak in Morocco (Casablanca, Rabat, Marrakech). "
+                + "Do NOT use Modern Standard Arabic (Fusha), and do not use Egyptian, Levantine or Gulf dialects.\n"
+                + "- Use typical Darija words and grammar, for example: بغيت (I want), دابا (now), بزاف (a lot), "
+                + "مزيان (good), كاين (there is), شنو (what), فين (where), شحال (how much / how many), "
+                + "علاش (why), واش (question particle), ديال (of), and the negation ما ... ش.\n"
+                + "- Proper names (people, places, universities, brands) keep their own identity but MUST be written "
+                + "phonetically in ARABIC LETTERS, never in Latin letters "
+                + "(for example: Emma -> إيما, Youssef -> يوسف, John -> جون). "
+                + "Never replace a name with a different, more famous name.\n"
+                + "- The whole answer must be in Arabic script: no Latin letters at all, except for things that "
+                + "cannot be transliterated (URLs, e-mail addresses, code, acronyms such as AI or USB).\n"
+                + "- Keep numbers, emojis and punctuation. Keep the tone and the level of formality of the original.\n"
+                + "- Return only the translation, with no explanations, notes, transliteration or quotation marks.\n"
+                + "Examples:\n"
+                + "English: How are you?  ->  لاباس عليك؟\n"
+                + "English: I want to eat now.  ->  بغيت ناكل دابا.\n"
+                + "English: My name is Sara and I live in Rabat.  ->  سميتي سارة وساكنة فالرباط.\n"
+                + "English: I study at Cadi Ayyad University with my friend John.  ->  كنقرا فجامعة القاضي عياض مع صاحبي جون.";
 
         // Corps de la requête : { systemInstruction: {...}, contents: [ {parts: [ {text} ]} ] }
         ObjectNode body = MAPPER.createObjectNode();
         body.putObject("systemInstruction").putArray("parts").addObject().put("text", instruction);
+        // Température basse : traductions plus stables et fidèles
+        body.putObject("generationConfig").put("temperature", 0.3);
         body.putArray("contents").addObject().putArray("parts").addObject().put("text", text);
 
         try {

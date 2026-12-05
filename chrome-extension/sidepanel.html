@@ -9,11 +9,19 @@
   <h1>Traducteur Darija</h1>
 
   <label for="source">Texte à traduire</label>
-  <textarea id="source" rows="5" placeholder="Écris ou sélectionne un texte sur la page..."></textarea>
+  <textarea id="source" rows="5" placeholder="Écris, sélectionne un texte sur la page, ou parle avec le micro..."></textarea>
 
   <div class="row">
     <button id="translate">Traduire</button>
     <button id="grab" class="secondary">Coller la sélection</button>
+  </div>
+
+  <div class="row voice">
+    <button id="mic" class="secondary">🎤 Parler</button>
+    <select id="lang" aria-label="Langue parlée">
+      <option value="English">Anglais</option>
+      <option value="French">Français</option>
+    </select>
   </div>
 
   <label for="result">Traduction (darija)</label>
@@ -23,6 +31,7 @@
     <button id="speak" class="secondary">Écouter</button>
     <button id="copy" class="secondary">Copier</button>
   </div>
+  <label class="check"><input type="checkbox" id="autospeak"> Lire la traduction automatiquement</label>
 
   <p id="status" role="status"></p>
 
