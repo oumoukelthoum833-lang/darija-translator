@@ -1,294 +1,294 @@
-# Darija Translator : service REST de traduction vers la darija (LLM)
+# Darija Translator: a REST service translating into Moroccan Darija (LLM)
 
-Mini projet 2 du module **Échange de données et interopérabilité** (M1 Web Intelligence & Data Science), encadré par le Pr. El Habib Nfaoui.
+Mini Project 2 of the module **Data Exchange and Interoperability** (M1 Web Intelligence & Data Science), supervised by Pr. El Habib Nfaoui.
 
-Un service web RESTful en **Java (Jakarta RESTful Web Services / Jersey)** traduit un texte (anglais, français...) vers la **darija marocaine** grâce à un **LLM (Google Gemini)**. Le service est sécurisé par une **authentification Basic** et consommé par plusieurs clients : une **extension Chrome**, une application **PHP**, une application **Python** et une application mobile **React Native**.
+A RESTful web service written in **Java (Jakarta RESTful Web Services / Jersey)** translates a text (English, French...) into **Moroccan Darija** using an **LLM (Google Gemini)**. The service is protected with **Basic authentication** and is consumed by several clients: a **Chrome extension**, a **PHP** application, a **Python** application and a **React Native** mobile application.
 
-## Sommaire
+## Table of contents
 1. [Architecture](#1-architecture)
 2. [Technologies](#2-technologies)
-3. [Structure du dépôt](#3-structure-du-dépôt)
-4. [Prérequis](#4-prérequis)
+3. [Repository structure](#3-repository-structure)
+4. [Prerequisites](#4-prerequisites)
 5. [Configuration](#5-configuration)
-6. [Lancer le service REST](#6-lancer-le-service-rest)
-7. [API du service](#7-api-du-service)
-8. [Les clients](#8-les-clients)
-9. [Diagrammes UML](#9-diagrammes-uml)
-10. [Fonctionnalités optionnelles réalisées](#10-fonctionnalités-optionnelles-réalisées)
-11. [Difficultés rencontrées](#11-difficultés-rencontrées)
-12. [Limites et améliorations possibles](#12-limites-et-améliorations-possibles)
-13. [Avancement](#13-avancement)
-14. [Auteur](#14-auteur)
+6. [Running the REST service](#6-running-the-rest-service)
+7. [Service API](#7-service-api)
+8. [Clients](#8-clients)
+9. [UML diagrams](#9-uml-diagrams)
+10. [Optional features implemented](#10-optional-features-implemented)
+11. [Difficulties encountered](#11-difficulties-encountered)
+12. [Limitations and possible improvements](#12-limitations-and-possible-improvements)
+13. [Progress](#13-progress)
+14. [Author](#14-author)
 
 ## 1. Architecture
 
 ```
- Extension Chrome ─┐
- Client PHP ───────┤
- Client Python ────┼──  HTTP / JSON + Basic  ──►  Service REST Java  ──  HTTPS  ──►  API Gemini (LLM)
- App React Native ─┘                              (Jersey + Grizzly, :8080)
+ Chrome extension ─┐
+ PHP client ───────┤
+ Python client ────┼──  HTTP / JSON + Basic  ──►  Java REST service  ──  HTTPS  ──►  Gemini API (LLM)
+ React Native app ─┘                              (Jersey + Grizzly, :8080)
 ```
 
-Le service est le seul composant qui connaît la clé de l'API Gemini : les clients ne reçoivent jamais ce secret. Il vérifie l'authentification, valide le texte, appelle le LLM avec une consigne spécialisée en darija, puis renvoie une réponse JSON ou une erreur HTTP claire.
+The service is the only component that knows the Gemini API key: clients never receive this secret. It checks authentication, validates the text, calls the LLM with a prompt specialized in Darija, then returns a JSON response or a clear HTTP error.
 
-Le service tourne en **mode autonome** avec un **serveur embarqué (Grizzly)** : aucun serveur d'applications n'est nécessaire.
+The service runs in **standalone mode** with an **embedded server (Grizzly)**: no application server is required.
 
 ## 2. Technologies
 
-| Partie | Technologie |
+| Part | Technology |
 |---|---|
-| Service REST | Java 17+, Jakarta RESTful Web Services (`jakarta.ws.rs`), Jersey 3.1, Grizzly (serveur embarqué), Jackson (JSON), Maven |
-| LLM | Google Gemini (API `generateContent`, tarif gratuit via Google AI Studio) |
-| Sécurité | Authentification HTTP Basic (filtre JAX-RS `ContainerRequestFilter`) |
-| Extension Chrome | Manifest V3, `chrome.sidePanel`, `chrome.contextMenus`, Web Speech API |
-| Client PHP | PHP 8 (page web et ligne de commande) |
-| Client Python | Python 3 (bibliothèque standard, `tkinter` pour la fenêtre) |
-| Mobile | React Native avec Expo |
+| REST service | Java 17+, Jakarta RESTful Web Services (`jakarta.ws.rs`), Jersey 3.1, Grizzly (embedded server), Jackson (JSON), Maven |
+| LLM | Google Gemini (`generateContent` API, free tier through Google AI Studio) |
+| Security | HTTP Basic authentication (JAX-RS `ContainerRequestFilter`) |
+| Chrome extension | Manifest V3, `chrome.sidePanel`, `chrome.contextMenus`, Web Speech API |
+| PHP client | PHP 8 (web page and command line) |
+| Python client | Python 3 (standard library, `tkinter` for the window) |
+| Mobile | React Native with Expo |
 
-**Pourquoi Gemini ?** C'est le modèle proposé par le sujet, et il dispose d'un quota gratuit sans carte bancaire.
+**Why Gemini?** It is the model suggested by the assignment, and it has a free quota that needs no credit card.
 
-## 3. Structure du dépôt
+## 3. Repository structure
 
 ```
 darija-translator/
-├── translator-service/     Service REST Java (projet Maven)
-├── chrome-extension/       Extension Chrome (Manifest V3)
-├── client-python/          Client Python (ligne de commande et fenêtre)
-├── client-php/             Client PHP (ligne de commande et page web)
-├── mobile-react-native/    Application mobile (Expo)
-├── docs/                   Diagrammes UML (images)
+├── translator-service/     Java REST service (Maven project)
+├── chrome-extension/       Chrome extension (Manifest V3)
+├── client-python/          Python client (command line and window)
+├── client-php/             PHP client (command line and web page)
+├── mobile-react-native/    Mobile application (Expo)
+├── docs/                   UML diagrams (images)
 └── README.md
 ```
 
-## 4. Prérequis
+## 4. Prerequisites
 
-- **JDK 17 ou plus** et **Maven 3.9+** (testé avec Temurin 25)
-- **Python 3** (avec `tkinter`, inclus sur Windows)
-- **PHP 8** (par exemple celui de XAMPP)
+- **JDK 17 or later** and **Maven 3.9+** (tested with Temurin 25)
+- **Python 3** (with `tkinter`, included on Windows)
+- **PHP 8** (for example the one shipped with XAMPP)
 - **Google Chrome**
-- **Node.js** et l'application **Expo Go** sur le téléphone (pour le mobile)
-- Une **clé d'API Gemini** : [Google AI Studio](https://aistudio.google.com/)
+- **Node.js** and the **Expo Go** app on the phone (for the mobile client)
+- A **Gemini API key**: [Google AI Studio](https://aistudio.google.com/)
 
 ## 5. Configuration
 
-Tous les secrets passent par des **variables d'environnement**. Aucune clé ni aucun mot de passe n'est écrit dans le code ou dans le dépôt.
+All secrets are passed through **environment variables**. No key or password is written in the code or in the repository.
 
-| Variable | Rôle | Par défaut |
+| Variable | Purpose | Default |
 |---|---|---|
-| `TRANSLATOR_USER` | Identifiant exigé par le service | obligatoire |
-| `TRANSLATOR_PASSWORD` | Mot de passe exigé par le service | obligatoire |
-| `GEMINI_API_KEY` | Clé de l'API Gemini | obligatoire (sauf mode simulation) |
-| `GEMINI_MODEL` | Modèle Gemini utilisé | `gemini-flash-lite-latest` |
-| `GEMINI_BASE_URL` | Adresse de l'API Gemini | `https://generativelanguage.googleapis.com` |
-| `TRANSLATOR_MOCK` | `true` : mode simulation, sans appeler l'IA | `false` |
-| `HOST` | Interface d'écoute (`0.0.0.0` pour le réseau) | `localhost` |
-| `PORT` | Port d'écoute | `8080` |
+| `TRANSLATOR_USER` | Username required by the service | required |
+| `TRANSLATOR_PASSWORD` | Password required by the service | required |
+| `GEMINI_API_KEY` | Gemini API key | required (except in mock mode) |
+| `GEMINI_MODEL` | Gemini model used | `gemini-flash-lite-latest` |
+| `GEMINI_BASE_URL` | Gemini API address | `https://generativelanguage.googleapis.com` |
+| `TRANSLATOR_MOCK` | `true`: mock mode, the LLM is not called | `false` |
+| `HOST` | Listening interface (`0.0.0.0` for the network) | `localhost` |
+| `PORT` | Listening port | `8080` |
 
-Le service **refuse de démarrer** sans identifiant et mot de passe : il ne peut pas être ouvert à tout le monde par erreur.
+The service **refuses to start** without a username and password, so it cannot be left open to everyone by mistake.
 
-## 6. Lancer le service REST
+## 6. Running the REST service
 
-**Windows (cmd)**, une commande à la fois :
+**Windows (cmd)**, one command at a time:
 
 ```
 cd translator-service
-set "TRANSLATOR_USER=mon_identifiant"
-set "TRANSLATOR_PASSWORD=mon_mot_de_passe"
-set "GEMINI_API_KEY=ma_cle_gemini"
+set "TRANSLATOR_USER=my_username"
+set "TRANSLATOR_PASSWORD=my_password"
+set "GEMINI_API_KEY=my_gemini_key"
 set "GEMINI_MODEL=gemini-flash-lite-latest"
 mvn compile exec:java
 ```
 
-**Linux / macOS** : remplacer `set "X=Y"` par `export X=Y`.
+**Linux / macOS**: replace `set "X=Y"` with `export X=Y`.
 
-Le message `Service démarré : http://localhost:8080/api/translate` confirme le démarrage. Pour tester **sans appeler l'IA**, ajouter `set "TRANSLATOR_MOCK=true"` : le service renvoie alors `[MOCK] <texte>`.
+The startup message (`Service démarré : http://localhost:8080/api/translate`) confirms that the service is running. To test **without calling the LLM**, add `set "TRANSLATOR_MOCK=true"`: the service then returns `[MOCK] <text>`.
 
-### Tester avec cURL
+### Testing with cURL
 
 ```
-# 1. Sans identifiants : 401 Unauthorized
+# 1. Without credentials: 401 Unauthorized
 curl.exe -i "http://localhost:8080/api/translate?text=Hello"
 
-# 2. Avec identifiants : 200 et la traduction
-curl.exe -s -u mon_identifiant:mon_mot_de_passe -X POST -H "Content-Type: application/json" -d "{\"text\":\"How are you my friend?\"}" http://localhost:8080/api/translate
+# 2. With credentials: 200 and the translation
+curl.exe -s -u my_username:my_password -X POST -H "Content-Type: application/json" -d "{\"text\":\"How are you my friend?\"}" http://localhost:8080/api/translate
 
-# 3. Texte vide : 400 Bad Request
-curl.exe -i -u mon_identifiant:mon_mot_de_passe -X POST -H "Content-Type: application/json" -d "{\"text\":\"\"}" http://localhost:8080/api/translate
+# 3. Empty text: 400 Bad Request
+curl.exe -i -u my_username:my_password -X POST -H "Content-Type: application/json" -d "{\"text\":\"\"}" http://localhost:8080/api/translate
 ```
 
-Sous Windows, cmd n'affiche pas correctement l'arabe : rediriger la réponse vers un fichier (`-o reponse.json`) et l'ouvrir dans le Bloc-notes.
+On Windows, cmd does not display Arabic correctly: redirect the response to a file (`-o reponse.json`) and open it in Notepad.
 
-## 7. API du service
+## 7. Service API
 
-**Point d'entrée** : `http://localhost:8080/api/translate` (classe `TranslatorResource`, méthode `translate()`).
+**Endpoint**: `http://localhost:8080/api/translate` (class `TranslatorResource`, method `translate()`).
 
 ### `POST /api/translate`
 
-En-têtes : `Content-Type: application/json` et `Authorization: Basic base64(identifiant:motdepasse)`.
+Headers: `Content-Type: application/json` and `Authorization: Basic base64(username:password)`.
 
-Corps :
+Body:
 ```json
 { "text": "How are you my friend?", "sourceLanguage": "English" }
 ```
-`sourceLanguage` est facultatif : sans lui, la langue est détectée automatiquement. Le texte est limité à 2000 caractères.
+`sourceLanguage` is optional: without it, the language is detected automatically. The text is limited to 2000 characters.
 
-Réponse `200 OK` :
+Response `200 OK`:
 ```json
 { "translation": "لاباس عليك أصاحبي؟", "model": "gemini-flash-lite-latest" }
 ```
 
 ### `GET /api/translate?text=...&source=...`
-Équivalent en lecture, pratique pour un test rapide (l'authentification reste obligatoire).
+Read-only equivalent, handy for a quick test (authentication is still required).
 
-### Codes de réponse
+### Response codes
 
-| Code | Signification |
+| Code | Meaning |
 |---|---|
-| 200 | Traduction réussie |
-| 400 | Texte absent, vide ou trop long |
-| 401 | Identifiants absents ou incorrects (`WWW-Authenticate: Basic`) |
-| 502 | Le fournisseur d'IA est indisponible ou a renvoyé une erreur |
-| 503 | Quota gratuit de l'IA dépassé : réessayer dans un instant |
+| 200 | Translation succeeded |
+| 400 | Text missing, empty or too long |
+| 401 | Credentials missing or incorrect (`WWW-Authenticate: Basic`) |
+| 502 | The AI provider is unavailable or returned an error |
+| 503 | Free AI quota exceeded: try again in a moment |
 
-Les erreurs ont toujours le format `{ "error": "message" }`.
+Errors always use the format `{ "error": "message" }`.
 
-### Sécurité
-- Authentification Basic vérifiée par un filtre (`BasicAuthFilter`) avant toute traduction.
-- Comparaison des identifiants en **temps constant** (`MessageDigest.isEqual`).
-- Aucun secret dans le code : variables d'environnement uniquement.
-- Les détails des erreurs du fournisseur ne sont jamais renvoyés au client.
+### Security
+- Basic authentication checked by a filter (`BasicAuthFilter`) before any translation.
+- Credentials compared in **constant time** (`MessageDigest.isEqual`).
+- No secret in the code: environment variables only.
+- The provider's error details are never returned to the client.
 
-## 8. Les clients
+## 8. Clients
 
-Le service doit être lancé avant d'utiliser un client.
+The service must be started before using a client.
 
-### Extension Chrome (`chrome-extension/`)
-1. Ouvrir `chrome://extensions`, activer le **Mode développeur**.
-2. **Charger l'extension non empaquetée** et choisir le dossier `chrome-extension`.
-3. Cliquer sur l'icône de l'extension : le **panneau latéral** s'ouvre. Dans « Paramètres du service », saisir l'identifiant et le mot de passe puis **Enregistrer** (ils restent dans le navigateur).
+### Chrome extension (`chrome-extension/`)
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. **Load unpacked** and choose the `chrome-extension` folder.
+3. Click the extension icon: the **side panel** opens. In "Service settings", enter the username and password, then **Save** (they stay in the browser).
 
-Fonctions :
-- **Panneau latéral** (`chrome.sidePanel`) : zone de texte et bouton Traduire.
-- **Menu clic droit** : sélectionner un texte sur une page puis **Traduire en darija** ; le panneau s'ouvre et le texte est **copié et traduit automatiquement**.
-- **Traduction vocale** : bouton 🎤 (reconnaissance vocale du navigateur, anglais ou français) puis traduction puis lecture à voix haute.
-- **Lecture à voix haute** de la traduction (bouton Écouter ou lecture automatique).
+Features:
+- **Side panel** (`chrome.sidePanel`): text area and Translate button.
+- **Right-click menu**: select a text on a page, then **Traduire en darija**; the panel opens and the text is **copied and translated automatically**.
+- **Voice translation**: 🎤 button (browser speech recognition, English or French), then translation, then read aloud.
+- **Read aloud** of the translation (Listen button or automatic playback).
 
-### Client Python (`client-python/`)
+### Python client (`client-python/`)
 ```
-set "TRANSLATOR_USER=mon_identifiant"
-set "TRANSLATOR_PASSWORD=mon_mot_de_passe"
+set "TRANSLATOR_USER=my_username"
+set "TRANSLATOR_PASSWORD=my_password"
 cd client-python
 python translate_client.py "How are you my friend?"
 python translate_gui.py
 ```
-`translate_client.py` est le client en ligne de commande (aucune bibliothèque à installer) ; `translate_gui.py` ouvre une fenêtre `tkinter`.
+`translate_client.py` is the command-line client (no library to install); `translate_gui.py` opens a `tkinter` window.
 
-### Client PHP (`client-php/`)
+### PHP client (`client-php/`)
 ```
-set "TRANSLATOR_USER=mon_identifiant"
-set "TRANSLATOR_PASSWORD=mon_mot_de_passe"
+set "TRANSLATOR_USER=my_username"
+set "TRANSLATOR_PASSWORD=my_password"
 cd client-php
 php translate_client.php "How are you my friend?"
 php -S localhost:8000
 ```
-`translate_client.php` est le client en ligne de commande ; `index.php` est une **page web** (formulaire) à ouvrir sur `http://localhost:8000`.
+`translate_client.php` is the command-line client; `index.php` is a **web page** (form) to open at `http://localhost:8000`.
 
-### Application mobile React Native (`mobile-react-native/`)
+### React Native mobile application (`mobile-react-native/`)
 ```
 cd mobile-react-native
 npm install
 npx expo start
 ```
-Ouvrir **Expo Go** sur le téléphone et scanner le QR code. Dans « Paramètres du service » de l'application, saisir l'adresse du service, l'identifiant et le mot de passe.
+Open **Expo Go** on the phone and scan the QR code. In the application's "Service settings", enter the service address, the username and the password.
 
-Pour que le téléphone joigne le PC :
-- **Wi-Fi** : lancer le service avec `HOST=0.0.0.0`, autoriser les ports 8080 et 8081 dans le pare-feu, et utiliser l'adresse IP du PC : `http://IP_DU_PC:8080/api/translate`.
-- **USB (méthode fiable)** : activer le débogage USB, brancher le téléphone, puis `adb reverse tcp:8081 tcp:8081` et `adb reverse tcp:8080 tcp:8080`. L'adresse du service devient `http://localhost:8080/api/translate`.
+For the phone to reach the PC:
+- **Wi-Fi**: start the service with `HOST=0.0.0.0`, allow ports 8080 and 8081 in the firewall, and use the PC's IP address: `http://PC_IP:8080/api/translate`.
+- **USB (reliable method)**: enable USB debugging, plug in the phone, then run `adb reverse tcp:8081 tcp:8081` and `adb reverse tcp:8080 tcp:8080`. The service address becomes `http://localhost:8080/api/translate`.
 
-### Captures d'écran
+### Screenshots
 
-**Extension Chrome** (panneau latéral)
+**Chrome extension** (side panel)
 
-![Extension Chrome](docs/screenshots/extension.png)
+![Chrome extension](docs/screenshots/extension.png)
 
-**Client PHP** (page web)
+**PHP client** (web page)
 
-![Client PHP](docs/screenshots/php.png)
+![PHP client](docs/screenshots/php.png)
 
-**Client Python** (fenêtre)
+**Python client** (window)
 
-![Client Python](docs/screenshots/python.png)
+![Python client](docs/screenshots/python.png)
 
-**Application mobile React Native**
+**React Native mobile application**
 
-![Application mobile](docs/screenshots/mobile.jpg)
+![Mobile application](docs/screenshots/mobile.jpg)
 
-**Test cURL** (401 sans identifiants, 200 avec identifiants)
+**cURL test** (401 without credentials, 200 with credentials)
 
-![Test cURL](docs/screenshots/curl.png)
+![cURL test](docs/screenshots/curl.png)
 
-## 9. Diagrammes UML
+## 9. UML diagrams
 
-**Diagramme de classes** : structure du service Java.
+**Class diagram**: structure of the Java service.
 
-![Diagramme de classes](docs/class-diagram.png)
+![Class diagram](docs/class-diagram.png)
 
-**Diagramme de déploiement** : le serveur, les clients et le LLM.
+**Deployment diagram**: the server, the clients and the LLM.
 
-![Diagramme de déploiement](docs/deployment-diagram.png)
+![Deployment diagram](docs/deployment-diagram.png)
 
-**Diagramme de séquence** : une requête de traduction, avec les cas d'erreur.
+**Sequence diagram**: one translation request, including the error cases.
 
-![Diagramme de séquence](docs/sequence-diagram.png)
+![Sequence diagram](docs/sequence-diagram.png)
 
-**Diagramme de cas d'utilisation**
+**Use case diagram**
 
-![Diagramme de cas d'utilisation](docs/usecase-diagram.png)
+![Use case diagram](docs/usecase-diagram.png)
 
-## 10. Fonctionnalités optionnelles réalisées
+## 10. Optional features implemented
 
-| Option du sujet | Réalisation |
+| Option in the assignment | Implementation |
 |---|---|
-| Traduction vocale (voice-to-voice) | Bouton micro de l'extension Chrome : reconnaissance vocale, traduction, lecture |
-| Lecture à voix haute | Bouton Écouter et lecture automatique (synthèse vocale du navigateur) |
-| Conteneur embarqué | Serveur Grizzly intégré : le service est autonome, sans serveur d'applications |
-| Diagrammes optionnels | Cas d'utilisation et séquence |
-| LLM local | Non réalisé |
+| Speech translation (voice-to-voice) | Microphone button of the Chrome extension: speech recognition, translation, playback |
+| Read aloud | Listen button and automatic playback (browser speech synthesis) |
+| Embedded container | Built-in Grizzly server: the service is standalone, with no application server |
+| Optional diagrams | Use case and sequence |
+| Local LLM | Not implemented |
 
-## 11. Difficultés rencontrées
+## 11. Difficulties encountered
 
-- **Qualité de la darija** : un premier prompt donnait de l'arabe standard et transformait les prénoms. La consigne envoyée à Gemini impose maintenant la darija parlée, du vocabulaire marocain, des exemples, et l'écriture des noms propres en lettres arabes.
-- **Quota gratuit de l'IA** : un dépassement (HTTP 429) est converti par un `ExceptionMapper` en réponse `503` claire pour les clients.
-- **Authentification dans Chrome** : sans précaution, une réponse 401 ouvre la fenêtre de connexion du navigateur. L'extension envoie donc son propre en-tête Basic avec `credentials: "omit"`.
-- **Accès du téléphone au service** : le Wi-Fi et le pare-feu bloquaient la connexion ; la solution fiable a été le transfert de ports par USB (`adb reverse`).
-- **Variables d'environnement** : elles sont propres à chaque fenêtre de commande, d'où des erreurs 401 tant que le client n'avait pas les mêmes identifiants que le service.
+- **Darija quality**: a first prompt produced Modern Standard Arabic and altered first names. The prompt sent to Gemini now requires spoken Darija, Moroccan vocabulary, examples, and proper names written in Arabic letters.
+- **Free AI quota**: an overrun (HTTP 429) is converted by an `ExceptionMapper` into a clear `503` response for the clients.
+- **Authentication in Chrome**: without precautions, a 401 response opens the browser's own login window. The extension therefore sends its own Basic header with `credentials: "omit"`.
+- **Phone access to the service**: Wi-Fi and the firewall blocked the connection; the reliable solution was USB port forwarding (`adb reverse`).
+- **Environment variables**: they are specific to each command window, which caused 401 errors whenever the client did not have the same credentials as the service.
 
-## 12. Limites et améliorations possibles
+## 12. Limitations and possible improvements
 
-- L'authentification Basic transmet les identifiants en clair sur HTTP : en production, utiliser **HTTPS**.
-- Un filtre JAX-RS a été choisi pour l'authentification Basic ; la spécification Jakarta Authentication complète est surtout destinée aux serveurs d'applications (voir la remarque au professeur).
-- Pas de tests automatisés (JUnit) : les tests ont été faits avec cURL et avec chaque client.
-- Pas de limitation du nombre de requêtes ni de cache des traductions.
-- Piste : déploiement avec un LLM local (par exemple Ollama) pour fonctionner sans Internet.
+- Basic authentication sends the credentials unencrypted over HTTP: in production, use **HTTPS**.
+- A JAX-RS filter was chosen for Basic authentication; the full Jakarta Authentication specification is mostly intended for application servers.
+- No automated tests (JUnit): testing was done with cURL and with each client.
+- No rate limiting and no translation cache.
+- Idea: deployment with a local LLM (for example Ollama) to work without Internet.
 
-## 13. Avancement
+## 13. Progress
 
-| Élément | État |
+| Item | Status |
 |---|---|
-| Service REST Java (`TranslatorResource`) | ✅ |
-| Appel à Gemini (LLM) | ✅ |
-| Authentification Basic | ✅ |
-| Tests cURL | ✅ |
-| Extension Chrome (Manifest V3, panneau latéral, clic droit) | ✅ |
-| Clients PHP et Python | ✅ |
-| Application React Native | ✅ |
-| Traduction vocale et lecture à voix haute | ✅ |
-| UML (classes, déploiement, séquence, cas d'utilisation) | ✅ |
-| Vidéo de démonstration | ⬜ |
+| Java REST service (`TranslatorResource`) | ✅ |
+| Gemini (LLM) call | ✅ |
+| Basic authentication | ✅ |
+| cURL tests | ✅ |
+| Chrome extension (Manifest V3, side panel, right-click) | ✅ |
+| PHP and Python clients | ✅ |
+| React Native application | ✅ |
+| Speech translation and read aloud | ✅ |
+| UML (class, deployment, sequence, use case) | ✅ |
+| Demo video | ⬜ |
 
-## 14. Auteur
+## 14. Author
 
-**Oumoukelthoum**, M1 Web Intelligence & Data Science, Faculté des Sciences Dhar El Mehraz, Université Sidi Mohamed Ben Abdellah (Fès).
-Module : Échange de données et interopérabilité. Encadrant : Pr. El Habib Nfaoui.
+**Oumoukelthoum**, M1 Web Intelligence & Data Science, Faculty of Sciences Dhar El Mehraz, Sidi Mohamed Ben Abdellah University (Fez).
+Module: Data Exchange and Interoperability. Supervisor: Pr. El Habib Nfaoui.
 
-Vidéo de démonstration : *(lien à ajouter)*
+Demo video: *(link to be added)*
