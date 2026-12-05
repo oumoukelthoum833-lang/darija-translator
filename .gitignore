@@ -40,3 +40,4 @@ vendor/
 # ---- Système ----
 .DS_Store
 Thumbs.dbdesktop.ini
+reponse.json

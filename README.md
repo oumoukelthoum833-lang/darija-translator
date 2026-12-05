@@ -205,13 +205,27 @@ Pour que le téléphone joigne le PC :
 - **Wi-Fi** : lancer le service avec `HOST=0.0.0.0`, autoriser les ports 8080 et 8081 dans le pare-feu, et utiliser l'adresse IP du PC : `http://IP_DU_PC:8080/api/translate`.
 - **USB (méthode fiable)** : activer le débogage USB, brancher le téléphone, puis `adb reverse tcp:8081 tcp:8081` et `adb reverse tcp:8080 tcp:8080`. L'adresse du service devient `http://localhost:8080/api/translate`.
 
-<!--
-Captures d'écran : décommenter ces lignes quand les images sont dans docs/screenshots.
+### Captures d'écran
+
+**Extension Chrome** (panneau latéral)
+
 ![Extension Chrome](docs/screenshots/extension.png)
+
+**Client PHP** (page web)
+
 ![Client PHP](docs/screenshots/php.png)
+
+**Client Python** (fenêtre)
+
 ![Client Python](docs/screenshots/python.png)
-![Application mobile](docs/screenshots/mobile.png)
--->
+
+**Application mobile React Native**
+
+![Application mobile](docs/screenshots/mobile.jpg)
+
+**Test cURL** (401 sans identifiants, 200 avec identifiants)
+
+![Test cURL](docs/screenshots/curl.png)
 
 ## 9. Diagrammes UML
 
