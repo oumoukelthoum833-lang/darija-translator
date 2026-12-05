@@ -73,7 +73,8 @@ export default function App() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: "Basic " + toBase64(`${user}:${password}`),
+          // trim() : le clavier du téléphone ajoute parfois un espace invisible
+          Authorization: "Basic " + toBase64(`${user.trim()}:${password.trim()}`),
         },
         body: JSON.stringify({ text: text.trim() }),
       });
