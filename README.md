@@ -1,5 +1,7 @@
 # Darija Translator: a REST service translating into Moroccan Darija (LLM)
 
+**Demo video:** [Watch the demo](https://drive.google.com/file/d/1T94kJFES9_fFZJob0yvlGDjsMJFknPdj/view)
+
 Mini Project 2 of the module **Data Exchange and Interoperability** (M1 Web Intelligence & Data Science), supervised by Pr. El Habib Nfaoui.
 
 A RESTful web service written in **Java (Jakarta RESTful Web Services / Jersey)** translates a text (English, French...) into **Moroccan Darija** using an **LLM (Google Gemini)**. The service is protected with **Basic authentication** and is consumed by several clients: a **Chrome extension**, a **PHP** application, a **Python** application and a **React Native** mobile application.
@@ -284,11 +286,11 @@ For the phone to reach the PC:
 | React Native application | ✅ |
 | Speech translation and read aloud | ✅ |
 | UML (class, deployment, sequence, use case) | ✅ |
-| Demo video | ⬜ |
+| Demo video | ✅ |
 
 ## 14. Author
 
 **Oumoukelthoum**, M1 Web Intelligence & Data Science, Faculty of Sciences Dhar El Mehraz, Sidi Mohamed Ben Abdellah University (Fez).
 Module: Data Exchange and Interoperability. Supervisor: Pr. El Habib Nfaoui.
 
-Demo video: *(link to be added)*
+Demo video: https://drive.google.com/file/d/1T94kJFES9_fFZJob0yvlGDjsMJFknPdj/view
